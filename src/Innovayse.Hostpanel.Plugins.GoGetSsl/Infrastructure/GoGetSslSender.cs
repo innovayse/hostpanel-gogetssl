@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
+using Hostpanel.Sdk.Plugins.Enums;
 using Hostpanel.Sdk.Plugins.Http;
 using Innovayse.Hostpanel.Plugins.GoGetSsl.Domain;
 using Innovayse.Hostpanel.Plugins.GoGetSsl.Domain.Enums;
