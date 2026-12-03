@@ -8,6 +8,7 @@
   "type": "Provisioning",
   "category": "Security / Certificates",
   "color": "#1b5fa8",
+  "icon": "assets/icon.png",
   "tags": ["certificates", "ssl", "tls", "provisioning", "gogetssl"],
   "entryPoint": "Innovayse.Hostpanel.Plugins.GoGetSsl.Application.GoGetSslProvisioningProvider",
   "sdkVersion": "1.0",

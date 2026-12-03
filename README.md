@@ -128,7 +128,22 @@ dotnet test --no-build
 The tests run the SDK's `CertificateContract` checks against a stub of the API (`tests/.../Support/StubHttpServer.cs`)
 whose reply bodies are taken from the GoGetSSL documentation (`GoGetSslSamples.cs`).
 
+## Marketplace listing
+
+The cover and three screenshots are in `screenshots/` (1600 by 1000, WebP) and ship in the package; their editable SVG
+sources are in `design/`. They are mockups of this plugin's own Hostpanel screens (the settings and the validation steps
+of an order). Only generic example data is shown.
+
 ## Brand assets
 
-The icon (`src/Innovayse.Hostpanel.Plugins.GoGetSsl/assets/icon.png`) and the marketplace screenshots (`screenshots/*.webp`)
-are not in the repository yet; the release workflow needs both.
+The GoGetSSL name and logo belong to their owner and are used here only to identify the service this plugin connects to.
+GoGetSSL has no brand or press page, so the icon is the vendor's own app icon, taken unaltered from its website
+https://www.gogetssl.com/:
+
+- https://www.gogetssl.com/favicon_512x512_website.png (the site's app icon and `og:image`, 512 by 512; kept byte for byte as
+  `src/Innovayse.Hostpanel.Plugins.GoGetSsl/assets/icon.png` and embedded unaltered in the design sources)
+- https://www.gogetssl.com/apple-touch-icon.png and https://www.gogetssl.com/safari-pinned-tab.svg (the vendor's other
+  icons; reviewed, not used)
+
+The cover and the screenshots in `screenshots/` are rendered at 1600 by 1000 from the editable SVG sources in `design/`.
+`BrandAssetsTests` pins the SHA-256 of the icon and of the image embedded in each design source.

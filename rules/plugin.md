@@ -12,6 +12,7 @@ deliberately, with a `CHANGELOG.md` entry.
 ```
 src/Innovayse.Hostpanel.Plugins.GoGetSsl/
   plugin.json                  the manifest the host reads
+  assets/icon.png              the icon the manifest names
   Domain/                      pure rules and value types: error codes, status words, order ids, CSR fingerprints, placements
     Enums/                     the enums, with explicit values
     Exceptions/                the one exception for an answer that leaves the outcome unknown
@@ -21,6 +22,7 @@ src/Innovayse.Hostpanel.Plugins.GoGetSsl/
     Configuration/             the endpoint and credentials, paths, field names, operation labels and read limits
     Dtos/                      the API's JSON shapes (the Wire records), mapped to Domain types before they leave
     Storage/                   the placements and cancel marks in the host's plugin store
+design/ and screenshots/       the listing artwork: SVG sources and their 1600 by 1000 WebP renders
 tests/Innovayse.Hostpanel.Plugins.GoGetSsl.Tests/   mirrors src/, plus Architecture/ and Support/
 ```
 
@@ -52,3 +54,6 @@ class allowed to build the Infrastructure client.
 As in every Innovayse plugin repository: bump `<Version>` and `version` in `plugin.json`, add a `CHANGELOG.md` section,
 merge with a green `ci.yml`, and push the tag `vX.Y.Z`; `release.yml` signs the package in the protected `release`
 environment. The private key never enters this repository.
+
+The package holds exactly the plugin assembly, `plugin.json`, `CHANGELOG.md`, `assets/icon.png` (the icon the manifest
+names) and the `screenshots/` images before signing.
