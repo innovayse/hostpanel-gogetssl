@@ -56,21 +56,13 @@ jobs:
           cp "$out/Innovayse.Hostpanel.Plugins.GoGetSsl.dll" dist/gogetssl/
           cp "$PROJECT_DIR/plugin.json" dist/gogetssl/
           cp CHANGELOG.md dist/gogetssl/
-          expected=3
-          # The icon and the screenshots are optional until the official artwork is in the repository (see the README).
-          if [ -f "$PROJECT_DIR/assets/icon.png" ]; then
-            mkdir -p dist/gogetssl/assets
-            cp "$PROJECT_DIR/assets/icon.png" dist/gogetssl/assets/
-            expected=$((expected + 1))
-          fi
-          if ls screenshots/*.webp >/dev/null 2>&1; then
-            mkdir -p dist/gogetssl/screenshots
-            cp screenshots/*.webp dist/gogetssl/screenshots/
-            expected=$((expected + $(ls screenshots/*.webp | wc -l)))
-          fi
+          mkdir -p dist/gogetssl/assets
+          cp "$PROJECT_DIR/assets/icon.png" dist/gogetssl/assets/
+          mkdir -p dist/gogetssl/screenshots
+          cp screenshots/*.webp dist/gogetssl/screenshots/
           count=$(find dist/gogetssl -type f | wc -l)
-          if [ "$count" -ne "$expected" ]; then
-            echo "Expected $expected files (the assembly, the manifest, the changelog and any icon or screenshots), found $count."
+          if [ "$count" -ne "$((4 + $(ls screenshots/*.webp | wc -l)))" ]; then
+            echo "Expected the assembly, the manifest, the changelog, the icon and the screenshots only, found $count files."
             exit 1
           fi
           if [ -e "$out/Hostpanel.Sdk.dll" ]; then
