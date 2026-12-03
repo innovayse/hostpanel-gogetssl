@@ -1,0 +1,81 @@
+{
+  "manifestVersion": 2,
+  "id": "gogetssl",
+  "name": "GoGetSSL",
+  "version": "1.0.0",
+  "author": "Innovayse",
+  "description": "TLS certificates from the GoGetSSL reseller API: product and price catalogue, orders with a CSR and a validation method (email, HTTP file or DNS CNAME), validation steps, download of the certificate and its chain, reissue, renewal and cancellation. The plugin never takes a private key. GoGetSSL has no revocation call, so a revoke answers NotSupported.",
+  "type": "Provisioning",
+  "category": "Security / Certificates",
+  "color": "#1b5fa8",
+  "tags": ["certificates", "ssl", "tls", "provisioning", "gogetssl"],
+  "entryPoint": "Innovayse.Hostpanel.Plugins.GoGetSsl.Application.GoGetSslProvisioningProvider",
+  "sdkVersion": "1.0",
+  "license": "Proprietary",
+  "sdkPackageVersion": "3.19.0",
+  "minHostVersion": "0.12.0",
+  "permissions": [],
+  "documentationUrl": "https://github.com/innovayse/hostpanel-gogetssl#readme",
+  "supportUrl": "https://github.com/innovayse/hostpanel-gogetssl/issues",
+  "showInIntegrations": true,
+  "integrationsCategory": "Provisioning",
+  "capabilities": [
+    "certificate"
+  ],
+  "serverModules": [
+    "gogetssl"
+  ],
+  "settings": [
+    {
+      "key": "contactFirstName",
+      "label": "Contact first name",
+      "type": "text",
+      "required": true,
+      "description": "First name of the administrative and technical contact GoGetSSL requires on every order. The reseller's own contact, not the client's."
+    },
+    {
+      "key": "contactLastName",
+      "label": "Contact last name",
+      "type": "text",
+      "required": true,
+      "description": "Last name of the administrative and technical contact."
+    },
+    {
+      "key": "contactTitle",
+      "label": "Contact title",
+      "type": "text",
+      "required": true,
+      "description": "Job title of the contact, 2 to 100 characters, for example IT Manager.",
+      "placeholder": "IT Manager"
+    },
+    {
+      "key": "contactEmail",
+      "label": "Contact e-mail",
+      "type": "text",
+      "required": true,
+      "description": "E-mail address of the contact."
+    },
+    {
+      "key": "contactPhone",
+      "label": "Contact phone",
+      "type": "text",
+      "required": true,
+      "description": "Phone number of the contact, 5 to 20 characters: digits, an optional leading +, spaces, dots and hyphens."
+    },
+    {
+      "key": "contactCity",
+      "label": "Contact city",
+      "type": "text",
+      "required": true,
+      "description": "City of the contact."
+    },
+    {
+      "key": "contactCountry",
+      "label": "Contact country",
+      "type": "text",
+      "required": true,
+      "description": "ISO 3166-1 alpha-2 country code of the contact, upper case, for example AM.",
+      "placeholder": "AM"
+    }
+  ]
+}
